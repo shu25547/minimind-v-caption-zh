@@ -45,7 +45,7 @@
 
 ```bash
 # 1. 本仓库放到固定位置（脚本里写死了 /root/autodl-tmp 下的路径）
-cd /root/autodl-tmp && git clone <本仓库地址> mmv_upgrade && cd mmv_upgrade
+cd /root/autodl-tmp && git clone https://github.com/shu25547/minimind-v-caption-zh mmv_upgrade && cd mmv_upgrade
 pip install -r requirements.txt pyarrow==23.0.0
 
 # 2. 准备 + 冒烟测试，6 步：拉 MiniMind-V（固定 commit）→ 下载权重 → 下载 M3IT flickr8k-cn
