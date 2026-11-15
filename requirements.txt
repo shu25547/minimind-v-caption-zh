@@ -1,0 +1,10 @@
+pandas
+pyarrow
+numpy
+scipy
+matplotlib
+tqdm
+pillow
+# 可选
+jieba
+gradio
