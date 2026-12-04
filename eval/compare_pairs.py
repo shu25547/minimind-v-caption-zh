@@ -32,9 +32,12 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--n_boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--results_dir", default="results", help="Qwen 部分用 results_qwen")
+    ap.add_argument("--pairs", default=None, help="自定义比较对，如 qwen_zs:qwen_sft_all,qwen_sft_700:qwen_sft_all")
     a = ap.parse_args()
+    pairs = [tuple(x.split(":")) for x in a.pairs.split(",")] if a.pairs else PAIRS
 
-    path = os.path.join("results", a.split, "per_sample.csv")
+    path = os.path.join(a.results_dir, a.split, "per_sample.csv")
     with open(path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     scores = {k[: -len("_cider")]: np.array([float(r[k]) for r in rows])
@@ -43,7 +46,7 @@ def main():
     idx = np.random.default_rng(a.seed).integers(0, n, size=(a.n_boot, n))
 
     out = []
-    for A, B in PAIRS:
+    for A, B in pairs:
         if A not in scores or B not in scores:
             continue
         d = scores[B] - scores[A]
@@ -55,7 +58,7 @@ def main():
                     "significant": bool(lo > 0 or hi < 0)})
         print(f"{B:>12} - {A:<12} {d.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  p={p:.4f}")
 
-    with open(os.path.join("results", a.split, "pairwise.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(a.results_dir, a.split, "pairwise.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
 
 
