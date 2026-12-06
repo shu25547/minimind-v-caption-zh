@@ -10,9 +10,11 @@
 
 ## 0. 环境（AutoDL RTX 4090，约 15 分钟）
 
+镜像选 PyTorch 2.x / Python 3.10+ / CUDA 12.x。transformers 固定在 4.x：5.x 改了训练参数，脚本是按 4.x 写的。
+
 ```bash
 cd /root/autodl-tmp/mmv_upgrade && git pull          # 拿到 qwen_vl/ 目录
-pip install "transformers>=4.49" peft accelerate pyarrow pandas pillow
+pip install "transformers>=4.51,<5" peft accelerate pyarrow pandas pillow
 # 下载模型（国内用 ModelScope 更快，约 7.5GB）
 pip install modelscope
 modelscope download --model Qwen/Qwen2.5-VL-3B-Instruct --local_dir /root/autodl-tmp/Qwen2.5-VL-3B-Instruct

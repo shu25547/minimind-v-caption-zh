@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -92,9 +93,12 @@ def main():
 
     ds = CaptionDS(a.data, a.limit)
     print(f"训练样本 {len(ds)} 条")
+    # 预热步数自己算（新版 transformers 去掉了 warmup_ratio 参数）：总更新步数的 3%
+    total_steps = math.ceil(len(ds) / (a.bs * a.ga)) * a.epochs
+    warmup_steps = max(1, int(0.03 * total_steps))
     args = TrainingArguments(
         output_dir=a.out, per_device_train_batch_size=a.bs, gradient_accumulation_steps=a.ga,
-        learning_rate=a.lr, num_train_epochs=a.epochs, lr_scheduler_type="cosine", warmup_ratio=0.03,
+        learning_rate=a.lr, num_train_epochs=a.epochs, lr_scheduler_type="cosine", warmup_steps=warmup_steps,
         bf16=True, logging_steps=10, save_strategy="no", report_to="none", remove_unused_columns=False,
         gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
         dataloader_num_workers=2, seed=42,
