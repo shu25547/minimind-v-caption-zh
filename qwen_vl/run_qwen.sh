@@ -5,6 +5,8 @@
 #       （跑过 MiniMind-V 部分就有；没有的话先跑 run_all.sh 的数据准备那一步）
 # 已有的预测文件和权重会跳过，中断后可以接着跑。
 set -euo pipefail
+# 显存小于 24G 时：TRAIN_BS=2 TRAIN_GA=8 INFER_BS=8 QWEN=... bash qwen_vl/run_qwen.sh（等效批大小不变，都是 16）
+TRAIN_BS=${TRAIN_BS:-8}; TRAIN_GA=${TRAIN_GA:-2}; INFER_BS=${INFER_BS:-16}
 QWEN=${QWEN:?请设置 QWEN=Qwen2.5-VL-3B-Instruct 权重目录}
 HERE=$(cd "$(dirname "$0")/.." && pwd); cd "$HERE"
 DATA=data/out; P=results/preds; mkdir -p "$P" ckpt logs results_qwen
@@ -12,12 +14,12 @@ DATA=data/out; P=results/preds; mkdir -p "$P" ckpt logs results_qwen
 infer() {  # infer <名字> <split> <视觉token上限> [lora目录]
   local out="$P/$2_$1.jsonl"
   [ -f "$out" ] && { echo "已有 $out，跳过"; return 0; }
-  python qwen_vl/infer.py --model "$QWEN" ${4:+--lora "$4"} --max_tokens "$3" \
+  python qwen_vl/infer.py --model "$QWEN" ${4:+--lora "$4"} --max_tokens "$3" --bs "$INFER_BS" \
       --data "$DATA/$2_eval.parquet" --out "$out" 2>&1 | tee "logs/infer_$2_$1.log"
 }
 train() {  # train <名字> <训练集>
   [ -f "ckpt/$1/adapter_config.json" ] && { echo "已有 ckpt/$1，跳过训练"; return 0; }
-  python qwen_vl/train_sft.py --model "$QWEN" --data "$DATA/$2" --out "ckpt/$1" 2>&1 | tee "logs/train_$1.log"
+  python qwen_vl/train_sft.py --model "$QWEN" --data "$DATA/$2" --out "ckpt/$1" --bs "$TRAIN_BS" --ga "$TRAIN_GA" 2>&1 | tee "logs/train_$1.log"
 }
 
 # 1. 零样本基线（视觉 token 上限 256 ≈ 原图分辨率）
