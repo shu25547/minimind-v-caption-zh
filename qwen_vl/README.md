@@ -44,38 +44,27 @@ QWEN=$QWEN bash qwen_vl/run_qwen.sh 2>&1 | tee logs/run_qwen.log
 
 **跑完把这三样发给我**：`results_qwen/test/metrics.json`、`results_qwen/test/pairwise.json`、终端最后打印的「视觉 token / 秒每张 / 显存」表。
 
-## 3. 部署（约 1 小时，建议单独建一个环境，避免 vLLM 改动训练环境的 torch 版本）
+## 3. 部署（约 1 小时）
 
 ```bash
+# ① 训练环境里合并 LoRA
 python qwen_vl/merge_lora.py --model $QWEN --lora ckpt/qwen_sft_all --out ckpt/qwen_sft_all_merged
 
+# ② 单独建 vLLM 环境（避免 vLLM 改动训练环境的 torch 版本）
 python -m venv /root/autodl-tmp/vllm_env && source /root/autodl-tmp/vllm_env/bin/activate
 pip install vllm openai pandas pyarrow pillow numpy
 
-# BF16 服务（新版 vLLM 的写法；如果报参数错误，把 --limit-mm-per-prompt 改成 image=1）
-vllm serve ckpt/qwen_sft_all_merged --served-model-name qwen_sft --max-model-len 2048 \
-  --limit-mm-per-prompt '{"image":1}' --gpu-memory-utilization 0.85 --port 8000 &
-# 等终端出现 "Application startup complete" 后：
-python qwen_vl/bench_client.py --data data/out/test_eval.parquet --n 200 --concurrency 8 \
-  --out results/preds/test_qwen_vllm_bf16.jsonl
-nvidia-smi --query-gpu=memory.used --format=csv     # 记下显存
-kill %1
-
-# FP8 服务（4090 支持 FP8；在线量化，不需要额外校准数据）
-vllm serve ckpt/qwen_sft_all_merged --served-model-name qwen_sft --max-model-len 2048 --quantization fp8 \
-  --limit-mm-per-prompt '{"image":1}' --gpu-memory-utilization 0.85 --port 8000 &
-python qwen_vl/bench_client.py --data data/out/test_eval.parquet --n 200 --concurrency 8 \
-  --out results/preds/test_qwen_vllm_fp8.jsonl
-nvidia-smi --query-gpu=memory.used --format=csv
-kill %1
+# ③ 一键跑 BF16 和 FP8 两次服务 + 压测（1000 张测试图，并发 16）
+bash qwen_vl/deploy_vllm.sh 2>&1 | tee logs/deploy.log
 deactivate
 
-# 两种精度在同样 200 张图上的效果
-python eval/score.py --refs data/out/test_eval.parquet --baseline bf16 --out_dir results_qwen/vllm --preds \
-  bf16=results/preds/test_qwen_vllm_bf16.jsonl fp8=results/preds/test_qwen_vllm_fp8.jsonl
+# ④ 回到训练环境打分：两种精度、以及 transformers 直接生成的结果，在同样的图上比较
+python eval/score.py --refs data/out/test_eval.parquet --baseline vllm_bf16 --out_dir results_qwen/vllm --preds \
+  vllm_bf16=results/preds/test_qwen_vllm_bf16.jsonl vllm_fp8=results/preds/test_qwen_vllm_fp8.jsonl \
+  hf_bf16=results/preds/test_qwen_sft_all.jsonl
 ```
 
-**发给我**：两个 `.meta.json`（延迟 P50 / P90、吞吐）、两次 `nvidia-smi` 的显存、`results_qwen/vllm/metrics.json`。
+**发给我**：`logs/deploy.log` 最后的汇总和显存几行、第④步打印的表。
 
 ## 每个脚本在做什么（面试要讲得出来）
 
@@ -86,4 +75,5 @@ python eval/score.py --refs data/out/test_eval.parquet --baseline bf16 --out_dir
 | `infer.py` | 左填充批量生成；记录每张图的视觉 token 数、耗时、峰值显存 | 为什么生成要左填充？（新 token 接在序列末尾，右填充会让 pad 夹在中间） |
 | `run_qwen.sh` | 串起全部实验，并和 MiniMind-V 放进同一张表 | 怎么保证可比？（同一测试集、同一 CIDEr IDF、配对 bootstrap） |
 | `merge_lora.py` | 把 BA 加回 W，变成普通权重给 vLLM 用 | 合并前后结果一样吗？（数学上等价，只有数值精度差异） |
+| `deploy_vllm.sh` | 依次起 BF16 / FP8 两个服务，等服务就绪后压测，记录日志里的权重显存 | 为什么 nvidia-smi 看显存不准？（vLLM 启动就按比例预占显存给 KV cache） |
 | `bench_client.py` | 并发请求 vLLM 服务，测延迟和吞吐，同时存下描述算分 | vLLM 为什么快？（PagedAttention 管理 KV cache + 连续批处理） |
