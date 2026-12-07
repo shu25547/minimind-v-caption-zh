@@ -1,0 +1,70 @@
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|                                                                                     | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|█████████████████████████████████████████████████████████████████████████████| 2/2 [00:00<00:00, 40.27it/s]
+/root/miniconda3/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+16/1000  例：两只狗在打闹。
+32/1000  例：两只狗在玩耍。
+48/1000  例：一个女人抱着一只狗。
+64/1000  例：一只狗在水里游泳。
+80/1000  例：两个骑车的女人。
+96/1000  例：一个男人在攀岩。
+112/1000  例：玩球的小孩。
+128/1000  例：两个男人在做运动。
+144/1000  例：一个男人在踢腿。
+160/1000  例：一只狗在雪地里跑着。
+176/1000  例：一个教练在指挥比赛。
+192/1000  例：一个拿着报纸的老人。
+208/1000  例：一只狗在咬球。
+224/1000  例：一个女人在海里冲浪。
+240/1000  例：一个男人在攀岩。
+256/1000  例：一个戴着墨镜的男子。
+272/1000  例：一个小孩在推南瓜。
+288/1000  例：一个男人在吊着孩子。
+304/1000  例：玩滑梯的小女孩。
+320/1000  例：树上的女孩。
+336/1000  例：一个男人在攀岩。
+352/1000  例：一个女人在街上比出胜利的手势。
+368/1000  例：一群小孩在踢足球。
+384/1000  例：穿衣服的小孩。
+400/1000  例：一个骑车的人。
+416/1000  例：海边玩耍的人。
+432/1000  例：一个在跳跃的人。
+448/1000  例：一只狗在山上走着。
+464/1000  例：一群人在雪地里搭帐篷。
+480/1000  例：一个小孩在草地上走着。
+496/1000  例：两个人在打篮球。
+512/1000  例：两个男人在看东西。
+528/1000  例：一个拿着棒球棍的男孩。
+544/1000  例：一只狗在玩球。
+560/1000  例：一个人在玩花样自行车。
+576/1000  例：水里的狗。
+592/1000  例：一个弯腰的女人。
+608/1000  例：一个男人在水里冲浪。
+624/1000  例：一只黑狗在看人。
+640/1000  例：一群小孩在喷泉里玩耍。
+656/1000  例：一群人在海上冲浪。
+672/1000  例：一群孩子在上课。
+688/1000  例：两个女孩在跳舞。
+704/1000  例：一群鸟在飞翔。
+720/1000  例：一个拿着相机的女人。
+736/1000  例：一群人在玩乐器。
+752/1000  例：一只小鸟在吃东西。
+768/1000  例：一个老师在讲课。
+784/1000  例：两个男孩在跳水。
+800/1000  例：一个人在滑雪。
+816/1000  例：跳水的小孩。
+832/1000  例：一个小孩在玩东西。
+848/1000  例：一个人在滑雪。
+864/1000  例：一只狗在奔跑。
+880/1000  例：一只狗在水里跑着。
+896/1000  例：一只狗在海边奔跑。
+912/1000  例：一群鸡在吃东西。
+928/1000  例：一个人在踢球。
+944/1000  例：一个男人在垃圾桶旁抽烟。
+960/1000  例：海边玩耍的母女。
+976/1000  例：两个小孩在谈话。
+992/1000  例：一个在冲浪的人。
+1000/1000  例：一个男人在玩花样足球。
+{"n_images": 1000, "max_tokens": 64, "batch_size": 16, "avg_visual_tokens": 54.72, "sec_per_image": 0.025926637172698976, "peak_mem_GB": 7.302666187286377, "lora": "ckpt/qwen_sft_all"}

@@ -1,0 +1,4 @@
+(EngineCore pid=2498) INFO 12-07 20:47:49 [core.py:451] init engine (profile, create kv cache, warmup model) took 244.37 s (compilation: 16.04 s)
+(APIServer pid=2339) INFO 12-07 20:48:00 [loggers.py:335] Engine 000: Avg prompt throughput: 4379.1 tokens/s, Avg generation throughput: 121.2 tokens/s, Running: 7 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.4%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=2339) INFO 12-07 20:48:10 [loggers.py:335] Engine 000: Avg prompt throughput: 9980.7 tokens/s, Avg generation throughput: 270.3 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=2339) INFO 12-07 20:48:20 [loggers.py:335] Engine 000: Avg prompt throughput: 9904.3 tokens/s, Avg generation throughput: 282.6 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%

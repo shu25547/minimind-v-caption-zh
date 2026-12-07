@@ -1,0 +1,70 @@
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|                                                                                     | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|█████████████████████████████████████████████████████████████████████████████| 2/2 [00:00<00:00, 43.76it/s]
+/root/miniconda3/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+16/1000  例：两个小孩在玩滑板。
+32/1000  例：两个拥抱的女孩。
+48/1000  例：两个女人在海边玩球。
+64/1000  例：一只狗在草坪上跑着。
+80/1000  例：一个男子在看手机。
+96/1000  例：一只狗在玩轮胎。
+112/1000  例：一个小孩在水里玩耍。
+128/1000  例：三个女人走在街道上。
+144/1000  例：一个人在跳房子。
+160/1000  例：两只狗在玩耍。
+176/1000  例：一群人在滑雪。
+192/1000  例：一群人在做运动。
+208/1000  例：站在山顶的男人。
+224/1000  例：海边的人们。
+240/1000  例：一个小孩在玩滑梯。
+256/1000  例：一群小孩在跳跃。
+272/1000  例：一个在骑自行车的人。
+288/1000  例：训狗师在训狗。
+304/1000  例：一群小孩在草坪上玩耍。
+320/1000  例：一个拿着帽子的女人。
+336/1000  例：一群人在演奏。
+352/1000  例：一个女子在跑步。
+368/1000  例：一个女孩在海里冲浪。
+384/1000  例：一群小孩在玩秋千。
+400/1000  例：坐在树上的女孩。
+416/1000  例：一个戴着帽子的老人。
+432/1000  例：一个拿着杯子的男人。
+448/1000  例：一只猫在咬狗。
+464/1000  例：两只狗在雪地里玩耍。
+480/1000  例：一群人在演奏。
+496/1000  例：两个人在街边交谈。
+512/1000  例：一只狗在草地上跑着。
+528/1000  例：两个小孩在玩球。
+544/1000  例：一个戴戒指的女人。
+560/1000  例：一对情侣在微笑。
+576/1000  例：一个穿着红色裙子的女孩。
+592/1000  例：一个男子在街头吹萨克斯。
+608/1000  例：坐在椅子上看书的人。
+624/1000  例：一群人在打球。
+640/1000  例：一个人在滑雪。
+656/1000  例：一群小孩在雪地里玩耍。
+672/1000  例：一个小女孩跑在道路上。
+688/1000  例：一群人在跳水。
+704/1000  例：一群人举着飞盘。
+720/1000  例：一个男人在攀岩。
+736/1000  例：一只狗在沙滩上跑着。
+752/1000  例：一个小女孩在表演。
+768/1000  例：一群人在玩过山车。
+784/1000  例：一个戴着帽子的老人。
+800/1000  例：一个戴着羽毛帽子的女人。
+816/1000  例：两个小孩在草地上跑着。
+832/1000  例：一群人在划船。
+848/1000  例：一对情侣在交谈。
+864/1000  例：一个小孩在跳跃。
+880/1000  例：一个男子在玩滑板。
+896/1000  例：一群狗在雪地里奔跑。
+912/1000  例：一对情侣在合照。
+928/1000  例：一群人在跳舞。
+944/1000  例：一个男子在打网球。
+960/1000  例：一个女子在打篮球。
+976/1000  例：一个男子在玩滑板。
+992/1000  例：一个小孩在玩碗。
+1000/1000  例：一个男人在骑摩托车。
+{"n_images": 1000, "max_tokens": 256, "batch_size": 16, "avg_visual_tokens": 222.89, "sec_per_image": 0.0469070143699646, "peak_mem_GB": 7.842190265655518, "lora": "ckpt/qwen_sft_all"}

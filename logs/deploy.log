@@ -1,0 +1,20 @@
+== 启动 vLLM（bf16）
+== 压测（1000 张图，并发 16）
+{"n": 1000, "concurrency": 16, "latency_p50_s": 0.40702128410339355, "latency_p90_s": 0.46498425006866456, "throughput_img_per_s": 38.713715306570464}
+== 显存（bf16）
+(EngineCore pid=2498) INFO 12-07 20:47:49 [core.py:451] init engine (profile, create kv cache, warmup model) took 244.37 s (compilation: 16.04 s)
+(APIServer pid=2339) INFO 12-07 20:48:00 [loggers.py:335] Engine 000: Avg prompt throughput: 4379.1 tokens/s, Avg generation throughput: 121.2 tokens/s, Running: 7 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.4%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=2339) INFO 12-07 20:48:10 [loggers.py:335] Engine 000: Avg prompt throughput: 9980.7 tokens/s, Avg generation throughput: 270.3 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=2339) INFO 12-07 20:48:20 [loggers.py:335] Engine 000: Avg prompt throughput: 9904.3 tokens/s, Avg generation throughput: 282.6 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+== 启动 vLLM（fp8）
+== 压测（1000 张图，并发 16）
+{"n": 1000, "concurrency": 16, "latency_p50_s": 0.39261746406555176, "latency_p90_s": 0.4363081455230713, "throughput_img_per_s": 40.37078640124404}
+== 显存（fp8）
+(EngineCore pid=3303) INFO 12-07 20:49:38 [extensible_kv_cache.py:536] Extended KV cache to 9696 blocks (21.30 GiB).
+(EngineCore pid=3303) INFO 12-07 20:49:38 [core.py:451] init engine (profile, create kv cache, warmup model) took 41.51 s (compilation: 28.00 s)
+(APIServer pid=3206) INFO 12-07 20:49:49 [loggers.py:335] Engine 000: Avg prompt throughput: 5609.6 tokens/s, Avg generation throughput: 154.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=3206) INFO 12-07 20:49:59 [loggers.py:335] Engine 000: Avg prompt throughput: 10226.8 tokens/s, Avg generation throughput: 279.6 tokens/s, Running: 11 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.5%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+== 汇总
+bf16 {"n": 1000, "concurrency": 16, "latency_p50_s": 0.40702128410339355, "latency_p90_s": 0.46498425006866456, "throughput_img_per_s": 38.713715306570464}
+fp8 {"n": 1000, "concurrency": 16, "latency_p50_s": 0.39261746406555176, "latency_p90_s": 0.4363081455230713, "throughput_img_per_s": 40.37078640124404}
+完成。下一步回到训练环境打分（命令见 README 第 3 节最后一段）。

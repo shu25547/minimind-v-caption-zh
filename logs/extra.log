@@ -1,0 +1,47 @@
+== 生成 qwen_zs_prompt
+{"n_images": 1000, "max_tokens": 256, "batch_size": 16, "avg_visual_tokens": 223.316, "sec_per_image": 0.04808138942718506, "peak_mem_GB": 7.849770545959473, "lora": null}
+== 训练 qwen_sft_700_r4
+{'train_runtime': 106.0567, 'train_samples_per_second': 13.2, 'train_steps_per_second': 0.83, 'train_loss': 1.317408258264715, 'epoch': 2.0}
+保存到 ckpt/qwen_sft_700_r4；可训练参数 7.5M / 总参数 3.76B（0.20%）
+== 训练 qwen_sft_700_r64
+{'train_runtime': 108.171, 'train_samples_per_second': 12.942, 'train_steps_per_second': 0.814, 'train_loss': 1.0811195861209522, 'epoch': 2.0}
+保存到 ckpt/qwen_sft_700_r64；可训练参数 119.7M / 总参数 3.87B（3.09%）
+== 生成 qwen_sft_700_r4
+{"n_images": 1000, "max_tokens": 256, "batch_size": 16, "avg_visual_tokens": 223.316, "sec_per_image": 0.04510625004768372, "peak_mem_GB": 7.848468780517578, "lora": "ckpt/qwen_sft_700_r4"}
+== 生成 qwen_sft_700_r64
+{"n_images": 1000, "max_tokens": 256, "batch_size": 16, "avg_visual_tokens": 223.316, "sec_per_image": 0.04593932318687439, "peak_mem_GB": 7.848468780517578, "lora": "ckpt/qwen_sft_700_r64"}
+== 训练 qwen_sft_700_tr64
+{'train_runtime': 64.9282, 'train_samples_per_second': 21.562, 'train_steps_per_second': 1.355, 'train_loss': 1.2446217645298352, 'epoch': 2.0}
+保存到 ckpt/qwen_sft_700_tr64；可训练参数 29.9M / 总参数 3.78B（0.79%）
+== 生成 qwen_sft_700_t64
+{"n_images": 1000, "max_tokens": 64, "batch_size": 16, "avg_visual_tokens": 54.72, "sec_per_image": 0.024964620113372804, "peak_mem_GB": 7.302666664123535, "lora": "ckpt/qwen_sft_700"}
+== 生成 qwen_sft_700_tr64_t64
+{"n_images": 1000, "max_tokens": 64, "batch_size": 16, "avg_visual_tokens": 54.72, "sec_per_image": 0.025183817625045776, "peak_mem_GB": 7.302666187286377, "lora": "ckpt/qwen_sft_700_tr64"}
+== 打分
+方案             CIDEr             95%CI   BLEU-4     长度
+qwen_zs        0.410   [0.360, 0.468]   0.0733   20.9
+qwen_zs_prompt   1.301   [1.209, 1.406]   0.1364   10.9
+qwen_sft_700   2.252   [2.099, 2.402]   0.2500    8.8
+qwen_sft_700_r4   2.122   [1.975, 2.271]   0.2349    8.8
+qwen_sft_700_r64   2.264   [2.107, 2.424]   0.2460    8.9
+qwen_sft_700_t64   2.144   [1.994, 2.302]   0.2393    8.8
+qwen_sft_700_tr64_t64   2.170   [2.015, 2.327]   0.2442    8.8
+qwen_sft_all   2.562   [2.394, 2.730]   0.2811    8.8
+qwen_zs vs qwen_sft_700: ΔCIDEr = -1.842  95%CI [-1.996, -1.692]  显著
+qwen_zs_prompt vs qwen_sft_700: ΔCIDEr = -0.951  95%CI [-1.092, -0.801]  显著
+qwen_sft_700_r4 vs qwen_sft_700: ΔCIDEr = -0.130  95%CI [-0.222, -0.031]  显著
+qwen_sft_700_r64 vs qwen_sft_700: ΔCIDEr = +0.013  95%CI [-0.092, +0.117]  不显著
+qwen_sft_700_t64 vs qwen_sft_700: ΔCIDEr = -0.108  95%CI [-0.230, +0.008]  不显著
+qwen_sft_700_tr64_t64 vs qwen_sft_700: ΔCIDEr = -0.082  95%CI [-0.207, +0.037]  不显著
+qwen_sft_all vs qwen_sft_700: ΔCIDEr = +0.310  95%CI [+0.164, +0.460]  显著
+qwen_zs_prompt - qwen_zs      +0.890  95% CI [+0.804, +0.980]  p=0.0000
+qwen_sft_700 - qwen_zs_prompt +0.951  95% CI [+0.805, +1.098]  p=0.0000
+qwen_sft_700 - qwen_sft_700_r4 +0.130  95% CI [+0.031, +0.230]  p=0.0096
+qwen_sft_700_r64 - qwen_sft_700 +0.013  95% CI [-0.089, +0.116]  p=0.8034
+qwen_sft_700_tr64_t64 - qwen_sft_700_t64 +0.026  95% CI [-0.038, +0.091]  p=0.4376
+== 可训练参数
+保存到 ckpt/qwen_sft_700；可训练参数 29.9M / 总参数 3.78B（0.79%）
+保存到 ckpt/qwen_sft_700_r4；可训练参数 7.5M / 总参数 3.76B（0.20%）
+保存到 ckpt/qwen_sft_700_r64；可训练参数 119.7M / 总参数 3.87B（3.09%）
+保存到 ckpt/qwen_sft_700_tr64；可训练参数 29.9M / 总参数 3.78B（0.79%）
+完成。

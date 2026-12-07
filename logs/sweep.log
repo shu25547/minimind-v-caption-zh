@@ -1,0 +1,27 @@
+== 启动 vLLM（bf16）
+== bf16 并发 1
+{"n": 400, "concurrency": 1, "latency_p50_s": 0.1314530372619629, "latency_p90_s": 0.14186758995056153, "throughput_img_per_s": 7.556152701768343}
+== bf16 并发 4
+{"n": 400, "concurrency": 4, "latency_p50_s": 0.1556035280227661, "latency_p90_s": 0.17973868846893312, "throughput_img_per_s": 25.924228490244413}
+== bf16 并发 16
+{"n": 400, "concurrency": 16, "latency_p50_s": 0.2596626281738281, "latency_p90_s": 0.3580516338348389, "throughput_img_per_s": 59.188479488458945}
+== bf16 并发 64
+{"n": 400, "concurrency": 64, "latency_p50_s": 0.5880190134048462, "latency_p90_s": 1.0461058855056764, "throughput_img_per_s": 95.79055134897247}
+== 启动 vLLM（fp8）
+== fp8 并发 1
+{"n": 400, "concurrency": 1, "latency_p50_s": 0.14001071453094482, "latency_p90_s": 0.1484471559524536, "throughput_img_per_s": 7.135948840486405}
+== fp8 并发 4
+{"n": 400, "concurrency": 4, "latency_p50_s": 0.15907955169677734, "latency_p90_s": 0.189766263961792, "throughput_img_per_s": 25.173681461194484}
+== fp8 并发 16
+{"n": 400, "concurrency": 16, "latency_p50_s": 0.30157268047332764, "latency_p90_s": 0.3979766607284546, "throughput_img_per_s": 51.79402537352838}
+== fp8 并发 64
+{"n": 400, "concurrency": 64, "latency_p50_s": 0.6767802238464355, "latency_p90_s": 1.0585511207580567, "throughput_img_per_s": 87.07026573916083}
+精度       并发   P50(s)   P90(s)      吞吐(张/秒)
+bf16      1    0.131    0.142          7.6
+bf16      4    0.156    0.180         25.9
+bf16     16    0.260    0.358         59.2
+bf16     64    0.588    1.046         95.8
+fp8       1    0.140    0.148          7.1
+fp8       4    0.159    0.190         25.2
+fp8      16    0.302    0.398         51.8
+fp8      64    0.677    1.059         87.1

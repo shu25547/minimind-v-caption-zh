@@ -1,0 +1,9 @@
+{
+  "n_images": 1000,
+  "max_tokens": 256,
+  "batch_size": 16,
+  "avg_visual_tokens": 223.316,
+  "sec_per_image": 0.0470251350402832,
+  "peak_mem_GB": 7.848468780517578,
+  "lora": "ckpt/qwen_sft_all"
+}
