@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--bs", type=int, default=16)
     ap.add_argument("--max_new", type=int, default=48)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--prompt", default=None, help="换一种提示词（做「只改提示词、不训练」的对照）")
     a = ap.parse_args()
 
     processor = AutoProcessor.from_pretrained(a.model, min_pixels=tokens_to_pixels(4), max_pixels=tokens_to_pixels(a.max_tokens))
@@ -47,7 +48,7 @@ def main():
     data = load_eval(a.data)
     if a.limit:
         data = data[: a.limit]
-    prompt = processor.apply_chat_template(messages(), tokenize=False, add_generation_prompt=True)
+    prompt = processor.apply_chat_template((messages(prompt=a.prompt) if a.prompt else messages()), tokenize=False, add_generation_prompt=True)
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     torch.cuda.reset_peak_memory_stats()
